@@ -28,7 +28,7 @@
   /* ---------- Finding 3: line charts from published coefficients ---------- */
   var NS = "http://www.w3.org/2000/svg";
   function lineChart(el, opt) {
-    var W = 460, H = 236, m = { l: 34, r: 150, t: 22, b: 42 };
+    var W = 460, H = 236, m = { l: 30, r: 150, t: 10, b: 42 };
     var iw = W - m.l - m.r, ih = H - m.t - m.b;
     var ys = [];
     opt.series.forEach(function (s) { ys = ys.concat(s.y); });
@@ -41,7 +41,7 @@
     // axes
     s.push('<line x1="' + m.l + '" y1="' + m.t + '" x2="' + m.l + '" y2="' + (m.t + ih) + '" stroke="#161616"/>');
     s.push('<line x1="' + m.l + '" y1="' + (m.t + ih) + '" x2="' + (m.l + iw) + '" y2="' + (m.t + ih) + '" stroke="#161616"/>');
-    s.push('<text x="' + (m.l - 8) + '" y="' + (m.t - 8) + '">Sense of growth ↑</text>');
+    s.push('<text x="' + (m.l - 10) + '" y="' + (m.t + ih / 2) + '" text-anchor="middle" transform="rotate(-90 ' + (m.l - 10) + ' ' + (m.t + ih / 2) + ')">Sense of growth →</text>');
     opt.xlabels.forEach(function (xl) {
       s.push('<text x="' + X(xl.v) + '" y="' + (m.t + ih + 20) + '" text-anchor="' + (xl.anchor || "middle") + '">' + esc(xl.t) + "</text>");
     });
@@ -80,10 +80,11 @@
   var E = D.expectations;
   lineChart(document.getElementById("line-expect"), {
     x0: -0.25, x1: 1.25,
-    xlabels: [{ v: 0, t: "Got the expected job" }, { v: 1, t: "Did not" }],
+    xlabels: [{ v: 0, t: "Got it" }, { v: 1, t: "Did not get it" }],
+    xtitle: "The job they expected",
     series: [
       { label: "Expected|a good job", x: [0, 1], y: [E.expect, E.expect + E.gap + E.interaction], color: "#cc4a26", hot: true, dots: true },
-      { label: "Did not expect|one (no clear|change)", x: [0, 1], y: [0, E.gap], color: "#8a8a8a", dots: true, dash: true }
+      { label: "Did not expect|one (no clear|change)", x: [0, 1], y: [0, 0], color: "#8a8a8a", dots: true, dash: true }
     ],
     aria: "Line chart. Among people who expected a good job, sense of growth is lower when they did not get the expected job; among people who did not expect one, there is no clear change."
   });
@@ -92,7 +93,7 @@
   lineChart(document.getElementById("line-belief"), {
     x0: B.min, x1: B.max, gapAt: B.max,
     xlabels: [{ v: B.min, t: "weaker", anchor: "start" }, { v: B.max, t: "stronger", anchor: "end" }],
-    xtitle: "Hard-work beliefs",
+    xtitle: "Belief that hard work pays off",
     series: [
       { label: "Over-|qualified", x: [B.min, B.max], y: [B.overq + (B.belief + B.interaction) * B.min, B.overq + (B.belief + B.interaction) * B.max], color: "#cc4a26", hot: true },
       { label: "Other|workers", x: [B.min, B.max], y: [B.belief * B.min, B.belief * B.max], color: "#8a8a8a" }

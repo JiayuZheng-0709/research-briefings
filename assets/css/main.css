@@ -244,6 +244,8 @@ details.methods p { margin: 0 0 8px; line-height: 1.5; }
 .lc svg text.gap { font-size: 12px; font-style: italic; fill: var(--ink-3); }
 .edu-key { margin-top: 10px; }
 .lc .cap { font-size: 14px; line-height: 1.5; color: var(--ink-2); margin: 8px 0 0; }
+.lc .chart-sub { margin-bottom: 16px; }
+.lc { border-top: 1px solid var(--rule); padding-top: 10px; }
 
 /* ---------- Tooltip ---------- */
 .tooltip { position: fixed; z-index: 40; max-width: 280px; background: var(--ink); color: #fff; font-size: 12px; line-height: 1.4; padding: 7px 9px; pointer-events: none; opacity: 0; transition: opacity .1s; }
@@ -425,5 +427,7 @@ details.methods p { margin: 0 0 8px; line-height: 1.5; }
   .div-chart .grp { font-size: 7px; margin: 4px 0 1px; }
             .lc h4 { font-size: 9.5px; }
   .lc .cap { font-size: 7.5px; margin-top: 1px; line-height: 1.3; }
+  .lc { padding-top: 3px; }
+  .lc .chart-sub { margin-bottom: 2px; }
   .lc svg { max-height: 76px; width: auto; display: block; }
 }
