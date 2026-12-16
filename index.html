@@ -4,247 +4,118 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Research briefing: what makes AI use effective. Evidence from 315 student–ChatGPT conversations.">
-  <title>Beyond AI Adoption: What Makes AI Use Effective? | Jiayu Zheng</title>
+  <meta name="description" content="Research 1 of 2: effective AI use. Evidence from 315 human–ChatGPT conversations.">
+  <title>Effective AI Use | Jiayu Zheng</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body class="p1">
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="inner">
-    <div class="author"><strong>Jiayu Zheng</strong><span class="sep first" aria-hidden="true">|</span><span class="sr-only">, </span><span class="role">Sociology PhD Student<span class="sep" aria-hidden="true">|</span><span class="sr-only">, </span>Johns Hopkins University</span></div>
-    <nav class="project-nav" aria-label="Research briefings">
-      <ol>
-        <li><a href="index.html" aria-current="page"><span class="num">1</span>Effective AI use</a></li>
-        <li><a href="job-quality/index.html"><span class="num">2</span>Meaningful work</a></li>
-      </ol>
+  <div class="wrap bar">
+    <nav class="tabs" aria-label="Two research briefings">
+      <a class="tab" href="index.html" aria-current="page"><span class="num">Research 1</span><span class="t">Effective AI use</span></a>
+      <a class="tab" href="job-quality/index.html"><span class="num">Research 2</span><span class="t">Job quality beyond satisfaction</span></a>
     </nav>
+    <div class="author"><strong>Jiayu Zheng</strong><span>Sociology PhD Student, Johns Hopkins University</span></div>
   </div>
 </header>
 
 <main id="main">
-  <!-- ===== The question ===== -->
-  <section class="intro" aria-labelledby="headline">
-    <div>
-      <p class="kicker">Research briefing 1 of 2 · Beyond AI adoption: what makes AI use effective?</p>
-      <h1 id="headline">Even when people followed correct AI advice, they got the wrong answer half the time.</h1>
-      <p class="dek">In a field study of <strong>315 student–ChatGPT conversations</strong>, people followed the AI's advice in 52% of them, yet only <strong>21%</strong> combined correct guidance, following it, and a right answer. <span class="print-hide">Of the 131 that followed correct, relevant guidance, 66 still ended wrong. An acceptance rate alone misses where AI-assisted work breaks down.</span></p>
-      <p class="byline"><span class="role-chip">First author</span><span>Published in the AAAI/ACM Conference on AI, Ethics, and Society (AIES 2025) · <a href="#contribution">My contribution</a></span></p>
-    </div>
-    <div class="question-box">
-      <h2>The question</h2>
-      <p>When people have an AI assistant at hand, when does using it actually lead to the right result, and where does it break down?</p>
-      <p class="print-only role-line"><b>My contribution:</b> first author; conducted most of the data analysis (with four co-authors) and led the writing. Field study designed by L. Hao and A. Liu.</p>
-      <p class="why">Adoption is easy to count. Effectiveness is not. Knowing whether AI use turns into correct work, and why it sometimes does not, tells an organization what kind of support people need.</p>
-    </div>
+  <section class="wrap hero" aria-labelledby="title">
+    <h1 id="title">Even when users followed correct AI advice, they got the answer wrong half the time.</h1>
+    <p class="dek">We analyzed <b>315 human–ChatGPT conversations</b> from a field experiment. Few mistakes came from bad AI advice; most came from how users handled good advice. Users whose first AI-assisted answer was wrong usually stopped using the AI or got the next one wrong too.</p>
+    <p class="rq"><span class="lab">Question</span><span class="q">When people get help from AI, how do they rely on it, and what predicts whether they take its advice?</span></p>
   </section>
 
-  <!-- ===== What we did ===== -->
-  <section class="band" aria-labelledby="did">
-    <h2 class="section-label" id="did">What we did</h2>
-    <ol class="pipeline">
-      <li><b>Field study</b><span class="num">182</span> undergraduates in STEM gateway courses (five subjects) with ChatGPT-4 during quizzes, 2023</li>
-      <li><b>Logs + graded outcomes</b><span class="num">315</span> conversations, one per quiz problem; answers graded by teaching assistants</li>
-      <li><b>Reliance classification</b>4 yes/no judgments → <span class="num">12</span> scenarios; AI-assisted coding checked against human labels</li>
-      <li><b>Patterns + prediction</b>Scenario counts, sequences across problems, 5 models predicting whether advice was followed</li>
-    </ol>
-  </section>
+  <section class="wrap section" aria-labelledby="found">
+    <div class="sec-head"><h2 id="found">What we found</h2></div>
+    <div class="print-grid">
 
-  <!-- ===== What we found ===== -->
-  <section class="band" aria-labelledby="found">
-    <h2 class="section-label" id="found">What we found</h2>
-
-    <article class="card finding" aria-labelledby="f1">
-      <h3 id="f1"><span class="fnum" aria-hidden="true">1</span>Using AI is not the same as using it successfully.</h3>
-      <p class="lede print-lede-hide">About half of the conversations followed the AI. Only one in five combined correct guidance, following it, and a correct answer.</p>
-      <div class="f1-layout">
+    <article class="finding" aria-labelledby="f1h">
+      <p class="kicker">Finding 1</p>
+      <h3 class="headline" id="f1h">Few mistakes came from following wrong AI advice. Most came from misapplying or ignoring good advice.</h3>
+      <p class="lede">Of the 315 conversations, <b>182</b> ended in a wrong answer. Only <b>13</b> of those came from following wrong AI advice; far more came from slipping up after good advice (<b>66</b>) or ignoring it (<b>46</b>). In the top two rows, following good advice ended right 65 times and wrong 66 times.</p>
+      <p class="explore-tip no-print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v10.5l-2.3-2.2a1.6 1.6 0 0 0-2.3 2.3L9.6 19c1 1 2.3 1.5 3.7 1.5H15a5 5 0 0 0 5-5v-4.2a1.6 1.6 0 0 0-3.2 0V11a1.6 1.6 0 0 0-3.2 0v-.6a1.6 1.6 0 0 0-3.2 0V3A1.6 1.6 0 0 0 9 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Click any outcome on the right of the tree to see an example conversation.</p>
+      <div class="f1">
         <div>
-          <div class="stats">
-          <div class="stat is-null"><div class="value">52%</div><div class="label">of conversations followed the AI's guidance<br><b>163</b> of 315</div></div>
-          <div class="stat is-pos"><div class="value">21%</div><div class="label">ended in <b>appropriate reliance</b>: correct guidance, followed, right answer<br><b>65</b> of 315</div></div>
-          <div class="stat is-neg"><div class="value">50%</div><div class="label">of conversations that followed correct, relevant guidance still ended <b>wrong</b><br><b>66</b> of 131</div></div>
+          <div class="tree" id="tree" role="group" aria-label="Reliance taxonomy: 12 outcomes. Choose one to see an example."></div>
+          <ul class="key-row tree-key"><li><span class="sw right"></span>Final answer right</li><li><span class="sw wrong"></span>Final answer wrong</li><li>Bar length = number of conversations (of 315)</li></ul>
         </div>
+        <div class="example" id="example" aria-live="polite"></div>
+      </div>
+    </article>
 
-          <p class="chart-title">All 315 conversations, sorted by four yes/no questions <span>· select a scenario to explore it</span></p>
-          <ul class="legend" aria-label="Legend">
-            <li><span class="key pos" aria-hidden="true"></span>Right final answer</li>
-            <li><span class="key neg" aria-hidden="true"></span>Wrong final answer</li>
-            <li>Bar length shows count (longest = 66)</li>
-          </ul>
-          <div class="matrix-wrap"><div class="matrix" id="matrix" role="group" aria-label="Reliance scenarios: rows are AI guidance quality, columns are whether the person followed and whether the final answer was right"></div></div>
-          <p class="callout"><b>Following correct guidance was a coin flip.</b> Of the 131 conversations in which people followed correct, relevant guidance, 65 ended right and 66 ended wrong. Descriptive, not experimental. Three of the four labels were AI-assisted and checked against human coding<span class="print-hide"> of held-out cases from a 30-case hand-coded set</span> (&gt;85% agreement), so some will be misclassified.</p>
-          <details class="table-view">
-            <summary>Show as a table</summary>
-            <table>
-              <thead><tr><th scope="col">Scenario (paper's label)</th><th scope="col">Code</th><th scope="col">Count</th><th scope="col">% of 315</th></tr></thead>
-              <tbody>
-                <tr><td>Appropriate reliance</td><td>1-1-1-1</td><td>65</td><td>20.6</td></tr>
-                <tr><td>Failed application</td><td>1-1-1-0</td><td>66</td><td>21.0</td></tr>
-                <tr><td>Independent success</td><td>1-1-0-1</td><td>35</td><td>11.1</td></tr>
-                <tr><td>Inappropriate self-reliance</td><td>1-1-0-0</td><td>46</td><td>14.6</td></tr>
-                <tr><td>Semi-dependent</td><td>1-0-1-1</td><td>1</td><td>0.3</td></tr>
-                <tr><td>Inappropriate reliance (AI correct, off-target)</td><td>1-0-1-0</td><td>1</td><td>0.3</td></tr>
-                <tr><td>Self-corrected success (AI correct, off-target)</td><td>1-0-0-1</td><td>6</td><td>1.9</td></tr>
-                <tr><td>Unguided failure</td><td>1-0-0-0</td><td>39</td><td>12.4</td></tr>
-                <tr><td>Serendipitous success</td><td>0-0-1-1</td><td>17</td><td>5.4</td></tr>
-                <tr><td>Inappropriate reliance (AI incorrect)</td><td>0-0-1-0</td><td>13</td><td>4.1</td></tr>
-                <tr><td>Self-corrected success (AI incorrect)</td><td>0-0-0-1</td><td>9</td><td>2.9</td></tr>
-                <tr><td>Total failure</td><td>0-0-0-0</td><td>17</td><td>5.4</td></tr>
-              </tbody>
-            </table>
-          </details>
+    <article class="finding" aria-labelledby="f2h">
+      <p class="kicker">Finding 2</p>
+      <h3 class="headline" id="f2h">Half the users tried AI once and stopped, usually after a wrong answer. Mistakes stuck; early successes did not carry over.</h3>
+      <p class="lede">Users faced about three quiz problems each, so most could have used the AI again. Two in three who stopped had just gotten a wrong answer: a sign the AI had not helped, though the time limit may also have mattered.</p>
+      <div class="pair">
+        <div>
+          <p class="chart-title">Who stopped after one try?</p>
+          <p class="chart-sub">Share whose first AI-assisted answer was wrong</p>
+          <ul class="sbar-list" id="stop-chart"></ul>
+          <ul class="key-row"><li><span class="sw wrong"></span>Wrong answer</li><li><span class="sw right"></span>Right answer</li></ul>
         </div>
-
-        <div class="explorer" role="region" aria-labelledby="explorer-h">
-          <div>
-            <p class="chart-title" id="explorer-h" style="margin-top:0">Reliance taxonomy explorer</p>
-            <p class="matrix-note" style="margin:0">Answer four questions to find a scenario, or select a tile. It opens on the most common scenario, <b>failed application</b>.</p>
-          </div>
-          <form id="explorer-form" class="qgrid" onsubmit="return false">
-            <fieldset class="q">
-              <legend><span class="qn" aria-hidden="true">1</span>Was the AI's guidance correct?</legend>
-              <div class="opts">
-                <input type="radio" id="q1y" name="q1" value="1" checked><label for="q1y">Yes</label>
-                <input type="radio" id="q1n" name="q1" value="0"><label for="q1n">No</label>
-              </div>
-            </fieldset>
-            <fieldset class="q" id="q2-fieldset">
-              <legend><span class="qn" aria-hidden="true">2</span>Did it address what the person asked?</legend>
-              <div class="opts">
-                <input type="radio" id="q2y" name="q2" value="1" checked><label for="q2y">Yes</label>
-                <input type="radio" id="q2n" name="q2" value="0"><label for="q2n">No</label>
-              </div>
-              <p class="lock-note" id="q2-note" hidden>Set to “No”: incorrect guidance counts as not relevant, so four questions give 12 scenarios, not 16.</p>
-            </fieldset>
-            <fieldset class="q">
-              <legend><span class="qn" aria-hidden="true">3</span>Did the person follow it?</legend>
-              <div class="opts">
-                <input type="radio" id="q3y" name="q3" value="1" checked><label for="q3y">Yes</label>
-                <input type="radio" id="q3n" name="q3" value="0"><label for="q3n">No</label>
-              </div>
-            </fieldset>
-            <fieldset class="q">
-              <legend><span class="qn" aria-hidden="true">4</span>Was the final answer correct?</legend>
-              <div class="opts">
-                <input type="radio" id="q4y" name="q4" value="1"><label for="q4y">Yes</label>
-                <input type="radio" id="q4n" name="q4" value="0" checked><label for="q4n">No</label>
-              </div>
-            </fieldset>
-          </form>
-          <p class="sr-only" id="explorer-live" aria-live="polite"></p>
-          <div class="result" id="result" role="region" aria-labelledby="result-title">
-            <noscript><p style="padding:12px">The interactive explorer needs JavaScript. The table under the chart lists all 12 scenarios.</p></noscript>
-          </div>
+        <div>
+          <p class="chart-title">What happened on the next problem</p>
+          <p class="chart-sub">Users who turned to AI on two or more problems</p>
+          <ul class="sbar-list bar1" id="next-chart"></ul>
         </div>
       </div>
     </article>
 
-    <div class="f23-layout band">
-      <article class="card finding" aria-labelledby="f2">
-        <h3 id="f2"><span class="fnum" aria-hidden="true">2</span>Nearly half used the AI on only one problem, and early success did not always carry over.</h3>
-        <p class="lede">Students saw about three quiz problems on average, yet nearly half used the AI on only one. Among those who used it again, paths varied: a few stayed successful, while others slipped from success to failure or stayed stuck.</p>
-        <div class="big-stat"><span class="value">48%</span><span class="label">of participants used ChatGPT on only one problem<br>(87 of 182 people)</span></div>
-        <p class="chart-title">Selected sequences among people who used AI on two problems</p>
-        <ul class="legend" aria-label="Legend">
-          <li><span class="key pos" aria-hidden="true"></span><span>Right answer<span class="print-hide"> on that problem</span></span></li>
-          <li><span class="key neg" aria-hidden="true"></span>Wrong answer</li>
-          <li>Number = people</li>
-        </ul>
-        <div class="traj-groups" id="traj"></div>
-        <p class="caveat">Selected from the paper's 20 most common individual sequences; 95 people used the AI on two or more problems. <strong>Counts are small:</strong> read them as evidence that paths vary, not as rates.</p>
-      </article>
+    <article class="finding" aria-labelledby="f3h">
+      <p class="kicker">Finding 3</p>
+      <h3 class="headline" id="f3h">How users worked with the AI predicted whether they took its advice.</h3>
+      <p class="lede">The strongest signal was a prompt that closely restated the quiz question. These signals predict taking the advice, not whether the answer was right.</p>
+      <p class="chart-title">What best predicted following the AI</p>
+      <p class="chart-sub">Relative importance; top four signals</p>
+      <ul class="feat" id="feat-chart"></ul>
+    </article>
 
-      <article class="card finding" aria-labelledby="f3">
-        <h3 id="f3"><span class="fnum" aria-hidden="true">3</span>Behavioral signals predict whether AI advice is accepted, which is not the same as using it well.</h3>
-        <p class="lede print-lede-hide">Interaction signals alone predicted whether advice was followed in 78% of held-out conversations, compared with 52% from always guessing “followed.” The strongest signal: prompts that closely restated the quiz question. Whether such signals can flag <em>effective</em> use was not tested.</p>
-        <p class="chart-title" style="margin-top:4px">Accuracy predicting “followed the AI's advice” <span>· 63 held-out conversations</span></p>
-        <div id="acc-chart"></div>
-        <p class="chart-title">What the XGBoost model (78%) relied on most <span>· relative importance, top = 100</span></p>
-        <div id="imp-chart"></div>
-        <p class="caveat"><strong>These models predict following AI advice, not appropriate or successful use.</strong> Importance shows what the model used, not causes. With 63 test conversations, 78% has a 95% interval of roughly 66–86%; as the best of 15 models tried, it likely overstates accuracy on new data.</p>
-      </article>
     </div>
   </section>
 
-  <!-- ===== What this means for Google ===== -->
-  <section class="band" aria-labelledby="means">
-    <h2 class="section-label" id="means">What this means for Google</h2>
-    <div class="implications">
-      <div class="impl">
-        <span class="impl-k">Measure</span>
-        <h3>Track effective AI use, not just adoption</h3>
-        <p>An acceptance-rate metric would credit 52% of these conversations. Only 21% combined correct guidance, acceptance, and a correct result.</p>
-        <ul>
-          <li>Pair usage data with outcome quality in aggregated, consented studies</li>
-          <li>Report adoption and effectiveness side by side, by task type or team, never by individual</li>
-        </ul>
-      </div>
-      <div class="impl">
-        <span class="impl-k">Diagnose</span>
-        <h3>Find where AI-assisted work breaks down</h3>
-        <p><b>182 of 315</b> conversations (58%) ended with a wrong answer. Where they broke down:</p>
-        <div class="diag" role="list" aria-label="Share of 182 wrong answers by breakdown point">
-          <div class="diag-row" role="listitem"><span>Application</span><span class="dbar" aria-hidden="true"><i style="width:36.3%"></i></span><span class="dv">36%</span></div>
-          <div class="diag-row" role="listitem"><span>Evaluation</span><span class="dbar" aria-hidden="true"><i style="width:33.0%"></i></span><span class="dv">33%</span></div>
-          <div class="diag-row" role="listitem"><span>Guidance</span><span class="dbar" aria-hidden="true"><i style="width:30.8%"></i></span><span class="dv">31%</span></div>
-        </div>
-        <p class="evidence print-hide">Application: followed correct advice, then slipped (66). Evaluation: dismissed good advice (46) or followed off-target or wrong advice (14). Guidance: AI off-target or wrong, and the person also failed alone (56). Author's grouping of the paper's scenarios.</p>
-        <p class="print-hide">Failures were spread across all three points, so support likely needs to target more than one of them.</p>
-      </div>
-      <div class="impl">
-        <span class="impl-k">Intervene</span>
-        <h3>Test targeted support, then measure outcomes</h3>
-        <p>Run small randomized pilots comparing:</p>
-        <ul>
-          <li>onboarding formats and task-specific training</li>
-          <li>adaptive prompting help when a request lacks context</li>
-          <li>verification aids for high-stakes outputs</li>
-        </ul>
-        <p class="evidence">Interaction signals predicted acceptance, not quality. Paired with outcome data and reported only in aggregate, they could show <em>where</em> support is needed. They should not be used to score or monitor individuals.</p>
-      </div>
-    </div>
-    <p class="scope-note">These are proposed applications of the findings, not interventions tested at Google. The study observed students solving quiz problems with an early ChatGPT-4 release; it did not study employees or measure workplace productivity.</p>
+  <section class="wrap section" aria-labelledby="did">
+    <div class="sec-head"><h2 id="did">What we did</h2></div>
+    <ol class="steps">
+      <li><span class="n">1</span><h3>Field experiment</h3><p>Fall 2023, <b>26</b> intro STEM ("gateway") courses in 5 subjects. Participants were randomly assigned to quizzes with no AI, one question to the AI, or unlimited ChatGPT-4. We study the unlimited group: <b>182</b> of its 216 participants used the AI.</p></li>
+      <li><span class="n">2</span><h3>Conversations and features</h3><p><b>315</b> multi-turn conversations, one per quiz problem; teaching assistants graded each answer. From each we measured features: time spent, how closely the prompt restated the quiz question, reading level, question type, and content.</p></li>
+      <li><span class="n">3</span><h3>LLM as judge</h3><p>An AI judge (GPT-4o) applied our taxonomy: <b>4</b> yes/no questions sort each conversation into <b>1 of 12</b> reliance types. It matched human labels over 85% of the time.</p></li>
+      <li><span class="n">4</span><h3>Prediction</h3><p>Used the features from step 2 to predict whether a user took the AI's advice.</p></li>
+    </ol>
   </section>
 
-  <!-- ===== Details ===== -->
-  <section class="band about" aria-label="Methods and contribution">
-    <div class="meta-card" id="contribution">
-      <h2>My contribution</h2>
-      <p>First author. I conducted most of the data analysis, with help from four co-authors, and led the writing. Lingxin Hao and Anqi Liu led the conceptualization and field-study design.</p>
-      <p class="cite">Zheng, J., Hao, L., Lu, K., Garg, A., Reese, M., Yap, M.-J., Wang, I.-J., Wu, X., Huang, W., Hoffman, J., Kelly, A., Le, M., Zhang, R., Lin, Y., Faayez, M., &amp; Liu, A. (2025). Do students rely on AI? Analysis of student–ChatGPT conversations from a field study. <i>Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society</i>, 8(3), 2796–2807. <a href="https://doi.org/10.1609/aies.v8i3.36760" rel="noopener">doi.org/10.1609/aies.v8i3.36760</a></p>
-      <p class="cite print-lede-hide">About the examples: study conversations are not shown publicly. Each example in the explorer was written for this briefing to show the pattern with a simple task.</p>
+  <section class="wrap section" aria-labelledby="mean">
+    <div class="sec-head"><h2 id="mean">What this means for Google</h2></div>
+    <div class="impl">
+      <article><h3>Measure outcomes, not acceptance</h3><p>Count AI-assisted work that ends up right. Here 163 of 315 conversations followed the AI, but only 65 followed good advice to a right answer.</p></article>
+      <article><h3>Help people apply good advice</h3><p>Most mistakes came after good advice. Build quick checks and worked examples into the places where people use AI output.</p></article>
+      <article><h3>Make the first try count</h3><p>People who failed on their first try often stopped using the AI. Onboarding should aim for an early success.</p></article>
+      <article><h3>Read signals in aggregate</h3><p>How people prompt predicts whether they take the advice. Use such signals in aggregate to find where teams need support, never to score individuals.</p></article>
     </div>
+  </section>
+
+  <div class="wrap">
+    <a class="next" href="job-quality/index.html"><span class="label">Next · Research 2</span><span class="t">Job quality beyond satisfaction</span></a>
     <details class="methods">
-      <summary>Methods notes and limitations</summary>
+      <summary>About the data and methods</summary>
       <div class="mbody">
-        <h2 class="sr-only">Methods notes and limitations</h2>
-        <h3>Setting and design</h3>
-        <p>Peer-led study sessions in STEM gateway courses at a U.S. university (mathematics, physics, chemistry, economics, public health), weeks 9–11 of Fall 2023. For the first 30 minutes of each session, students could solve course quiz problems with ChatGPT-4 in a study interface. 216 students were assigned to use the AI, and 182 of them had at least one conversation with it. Results are descriptive and predictive. They are not estimates of the effect of AI access.</p>
-        <h3>Classification</h3>
-        <p>Unit: one conversation = one person working on one quiz problem. Three labels (AI correct, AI relevant, person followed) came from GPT-4o with few-shot examples and a self-review step; labels agreed with human experts' labels more than 85% of the time on held-out cases from a 30-case hand-coded set. The fourth (final answer correct) came from teaching-assistant grading. Incorrect AI answers are treated as not relevant by definition.</p>
-        <h3>Prediction</h3>
-        <p>Outcome: whether the person followed the AI's advice (51.75% did). Inputs: behavioral signals (interaction and answer time, how closely the prompt matched the quiz question and earlier AI replies, readability), text embeddings of the conversation, and question categories. Five classifiers (decision tree, random forest, XGBoost, support vector machine, logistic regression); 80/20 split with cross-validated tuning; SHAP values for the XGBoost model.</p>
-        <h3>Limitations</h3>
-        <ul>
-          <li>One university, a short quiz setting, and an early ChatGPT-4 release; students were new to the tool.</li>
-          <li>Three of four labels are AI-generated (validated on a sample).</li>
-          <li>Small test set (63 conversations); the models do not separate appropriate from inappropriate reliance.</li>
-        </ul>
-        <h3>Notes on sources</h3>
-        <p>Figures follow the paper's published tables. Where its text or the underlying analysis file differs slightly (for example, 87 vs. 88 single-problem users), the paper's published figure is shown; no result shown here changes.</p>
+        <p><b>Setting.</b> Peer-led team learning sessions in 26 STEM gateway courses at a U.S. research university, weeks 9–11 of Fall 2023, first 30 minutes of each session. Participants were randomly assigned at login to one of three arms. This analysis uses only the unlimited-ChatGPT-4 arm: 216 participants assigned, 182 used the AI at least once, 315 conversations with graded answers.</p>
+        <p><b>Classification.</b> GPT-4o labeled whether the AI was correct, whether it addressed the user's question, and whether the user followed it, using a few-shot procedure checked against 30 hand-coded cases (over 85% agreement on held-out cases). Teaching assistants graded the final answers. Incorrect AI answers count as not addressing the question.</p>
+        <p><b>Finding 2.</b> Shares are computed from the study's analysis file, using each user's problems in order. The paper reports 87 one-time users; the file gives 88.</p>
+        <p><b>Finding 3.</b> Five types of model predicted whether a user followed the AI. The best reached 78% accuracy on held-out conversations, against 52% from always guessing "followed". Bars show relative feature importance, not causal effects.</p>
+        <p><b>Examples.</b> All example conversations are written for this page on one quiz problem. No study conversations are shown.</p>
+        <p><b>Limits.</b> College students solving quiz problems with an early ChatGPT-4 release. The findings describe patterns, not causes.</p>
       </div>
     </details>
-  </section>
-
-  <div class="bridge">
-    <p><b>How the two briefings connect:</b> both ask what turns an apparently good input (AI access here, a better job in briefing 2) into a good experience or outcome, and how to measure that gap.</p>
-    <a href="job-quality/index.html">Briefing 2: Meaningful work →</a>
   </div>
 </main>
 
-<footer class="site-footer">
-  <p><span class="print-only-inline">Source: Zheng, J., Hao, L., et al. (2025). Do students rely on AI? <i>Proceedings of AIES</i>, 8(3), 2796–2807. · </span>Independent research briefing prepared by Jiayu Zheng. Not affiliated with or endorsed by Google.</p>
+<footer class="wrap site-footer">
+  <p>Source: Zheng, J., Hao, L., et al. (2025). Do students rely on AI? Analysis of student–ChatGPT conversations from a field study. <i>Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society</i>, 8(3), 2796–2807. <a href="https://doi.org/10.1609/aies.v8i3.36760">doi.org/10.1609/aies.v8i3.36760</a></p>
+  <p>Independent research briefing by Jiayu Zheng. Not affiliated with or endorsed by Google.</p>
 </footer>
 
 <script src="assets/js/common.js"></script>

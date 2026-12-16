@@ -1,139 +1,106 @@
-/* Briefing 2: dot-and-whisker charts built as HTML (stays legible on small screens). */
+/* Research 2: education bars, over-qualified panel, and the two finding-3 line charts. */
 (function () {
   "use strict";
-  var J = window.JOBQ, B = window.BRIEF, esc = B.esc, f = B.fmt;
-  if (!J) return;
+  var D = window.JOBQ;
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  var SIG_TEXT = { p01: "p < .01", p05: "p < .05", p10: "p < .10 (weak evidence)", ns: "not statistically significant" };
-
-  function cls(est, sig, reverse) {
-    if (sig === "ns") return "is-null";
-    var good = reverse ? est < 0 : est > 0;
-    return good ? "is-pos" : "is-neg";
-  }
-  function pos(v, ax) { return (100 * (v - ax.min) / (ax.max - ax.min)); }
-  function clamp(v) { return Math.max(0, Math.min(100, v)); }
-
-  function track(est, se, sig, reverse, ax) {
-    var lo = est - 1.96 * se, hi = est + 1.96 * se;
-    var h = ['<div class="ci-track">'];
-    ax.ticks.forEach(function (t) {
-      if (t === 0) return;
-      h.push('<span class="ci-tick" style="left:' + pos(t, ax).toFixed(2) + '%"></span>');
+  /* ---------- Finding 2: one more year of schooling ---------- */
+  var maxAbs = 0;
+  D.education.forEach(function (g) { g.rows.forEach(function (r) { maxAbs = Math.max(maxAbs, Math.abs(r.est)); }); });
+  var h = [];
+  D.education.forEach(function (g) {
+    h.push('<p class="grp">' + esc(g.group) + "</p>");
+    g.rows.forEach(function (r) {
+      var w = 46 * Math.abs(r.est) / maxAbs;               // % of track; zero line at 50%
+      var left = r.est >= 0 ? 50 : 50 - w;
+      var cls, txt;
+      if (r.sig === "none") { cls = "null"; txt = "No clear link"; }
+      else if (r.sig === "weak") { cls = "weak"; txt = r.est > 0 ? "Slightly higher" : "Slightly lower"; }
+      else { cls = r.est > 0 ? "pos" : "neg"; txt = r.est > 0 ? "Higher" : "Lower"; }
+      h.push('<div class="drow" role="img" aria-label="' + esc(r.label + ": " + txt.toLowerCase() + " with more schooling") + '">' +
+        '<div class="dl">' + esc(r.label) + "<small>" + esc(r.sub) + "</small></div>" +
+        '<div class="track"><span class="b ' + cls + '" style="left:' + left.toFixed(1) + "%;width:" + w.toFixed(1) + '%"></span></div>' +
+        '<div class="vt ' + cls + '">' + txt + "</div></div>");
     });
-    h.push('<span class="ci-zero" style="left:' + pos(0, ax).toFixed(2) + '%"></span>');
-    var l = clamp(pos(lo, ax)), r = clamp(pos(hi, ax));
-    h.push('<span class="ci-line" style="left:' + l.toFixed(2) + "%;width:" + (r - l).toFixed(2) + '%"></span>');
-    h.push('<span class="ci-dot' + (sig === "p05" || sig === "p01" ? "" : " hollow") + '" style="left:' + pos(est, ax).toFixed(2) + '%"></span>');
-    h.push("</div>");
-    return { html: h.join(""), lo: lo, hi: hi };
-  }
-  function axisRow(ax, leftLabel, rightLabel) {
-    var h = ['<div class="ci-axis" aria-hidden="true"><div></div><div><div class="ticks">'];
-    ax.ticks.forEach(function (t) {
-      h.push('<span style="left:' + pos(t, ax).toFixed(2) + '%">' + (t === 0 ? "0" : (t > 0 ? "+" : "−") + Math.abs(t).toFixed(2).replace(/0$/, "")) + "</span>");
-    });
-    h.push("</div>");
-    if (leftLabel) h.push('<div class="dirs"><span>← ' + leftLabel + "</span><span>" + rightLabel + " →</span></div>");
-    h.push("</div><div></div></div>");
-    return h.join("");
-  }
-  function ciText(lo, hi) { return "[" + f(lo) + ", " + f(hi) + "]"; }
+  });
+  document.getElementById("edu-chart").innerHTML = h.join("");
 
-  /* ---- Finding 1: education vs six dimensions ---- */
-  function buildEducation() {
-    var el = document.getElementById("edu-chart");
-    if (!el) return;
-    var E = J.education, ax = E.axis, h = ['<div class="ciplot">'];
-    E.groups.forEach(function (g) {
-      h.push('<div class="ci-group"><div>' + esc(g.name) + "</div><div></div><div></div></div>");
-      g.rows.forEach(function (r) {
-        var t = track(r.est, r.se, r.sig, r.reverse, ax);
-        var tip = "<b>" + esc(r.label) + "</b><br>" + f(r.est, 3) + " SD per year of education<br>95% CI " + ciText(t.lo, t.hi) + "<br>" + SIG_TEXT[r.sig] + (r.reverse ? "<br>Higher = more negative affect" : "");
-        h.push('<div class="ci-row ' + cls(r.est, r.sig, r.reverse) + '" data-key="' + r.key + '" tabindex="0" role="img" data-tip="' + esc(tip) + '" aria-label="' +
-          esc(r.label + ": " + f(r.est, 3) + " standard deviations per year of education, 95% interval " + ciText(t.lo, t.hi) + ", " + SIG_TEXT[r.sig]) + '">' +
-          '<div class="lab">' + esc(r.label) + "<small>" + esc(r.sub) + "</small></div>" + t.html +
-          '<div class="ci-val">' + f(r.est, 3) + "<small>" + (r.sig === "ns" ? "inconclusive" : r.sig === "p10" ? "weak evidence" : SIG_TEXT[r.sig]) + "</small></div></div>");
-      });
-    });
-    h.push(axisRow(ax, "lower", "higher"));
-    h.push("</div>");
-    el.innerHTML = h.join("");
-  }
+  document.getElementById("oq-list").innerHTML = D.overqualified.map(function (r) {
+    return '<li class="' + (r.hit ? "hit" : "") + '"><span>' + esc(r.label) + '</span><span class="r">' + esc(r.result) + "</span></li>";
+  }).join("");
 
-  /* Satisfaction-only vs. six-dimension view */
-  function setupToggle() {
-    var seg = document.getElementById("view-toggle");
-    if (!seg) return;
-    var msg = document.getElementById("view-msg");
-    var MSG = {
-      all: "Measured six ways, the picture splits: more-educated workers report <b>more empowerment and satisfaction</b> (and weakly higher status), but <b>lower job efficacy</b>.",
-      sat: "A satisfaction-only survey would suggest education simply goes with better jobs (<b>+0.035 SD per year</b>). It would miss the lower job efficacy."
-    };
-    function set(view) {
-      Array.prototype.forEach.call(seg.querySelectorAll("button"), function (b) {
-        b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === view));
-      });
-      Array.prototype.forEach.call(document.querySelectorAll("#edu-chart .ci-row"), function (r) {
-        r.classList.toggle("is-faded", view === "sat" && r.getAttribute("data-key") !== "sat");
-      });
-      msg.innerHTML = MSG[view];
+  /* ---------- Finding 3: line charts from published coefficients ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  function lineChart(el, opt) {
+    var W = 460, H = 236, m = { l: 34, r: 150, t: 22, b: 42 };
+    var iw = W - m.l - m.r, ih = H - m.t - m.b;
+    var ys = [];
+    opt.series.forEach(function (s) { ys = ys.concat(s.y); });
+    var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys), pad = (y1 - y0) * 0.12;
+    y0 -= pad; y1 += pad;
+    function X(v) { return m.l + iw * (v - opt.x0) / (opt.x1 - opt.x0); }
+    function Y(v) { return m.t + ih * (1 - (v - y0) / (y1 - y0)); }
+    var s = [];
+    s.push('<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(opt.aria) + '" xmlns="' + NS + '">');
+    // axes
+    s.push('<line x1="' + m.l + '" y1="' + m.t + '" x2="' + m.l + '" y2="' + (m.t + ih) + '" stroke="#161616"/>');
+    s.push('<line x1="' + m.l + '" y1="' + (m.t + ih) + '" x2="' + (m.l + iw) + '" y2="' + (m.t + ih) + '" stroke="#161616"/>');
+    s.push('<text x="' + (m.l - 8) + '" y="' + (m.t - 8) + '">Sense of growth ↑</text>');
+    opt.xlabels.forEach(function (xl) {
+      s.push('<text x="' + X(xl.v) + '" y="' + (m.t + ih + 20) + '" text-anchor="' + (xl.anchor || "middle") + '">' + esc(xl.t) + "</text>");
+    });
+    if (opt.xtitle) s.push('<text x="' + (m.l + iw / 2) + '" y="' + (m.t + ih + 37) + '" text-anchor="middle">' + esc(opt.xtitle) + "</text>");
+    // gap bracket at the right end
+    if (opt.gapAt != null) {
+      var a = Y(opt.series[0].y[opt.series[0].y.length - 1]), b = Y(opt.series[1].y[opt.series[1].y.length - 1]);
+      var gx = X(opt.gapAt) + 10;
+      s.push('<path d="M' + (gx - 4) + " " + a + " H" + gx + " V" + b + " H" + (gx - 4) + '" fill="none" stroke="#6b6b6b"/>');
+      s.push('<text class="gap" x="' + (gx - 8) + '" y="' + ((a + b) / 2 + 4).toFixed(1) + '" text-anchor="end">gap</text>');
     }
-    seg.addEventListener("click", function (e) {
-      var b = e.target.closest("button");
-      if (b) set(b.getAttribute("data-view"));
+    // series (comparison first, focus group on top)
+    opt.series.slice().reverse().forEach(function (se) {
+      var pts = se.x.map(function (xv, i) { return X(xv).toFixed(1) + "," + Y(se.y[i]).toFixed(1); });
+      s.push('<polyline points="' + pts.join(" ") + '" fill="none" stroke="' + se.color + '" stroke-width="' + (se.hot ? 3 : 2.5) + '" stroke-linecap="round"' + (se.dash ? ' stroke-dasharray="6 5"' : "") + "/>");
+      if (se.dots) se.x.forEach(function (xv, i) { s.push('<circle cx="' + X(xv) + '" cy="' + Y(se.y[i]) + '" r="4.5" fill="' + se.color + '" stroke="#fff" stroke-width="2"/>'); });
     });
-    set("all");
-  }
-
-  /* ---- Finding 2: matched comparisons. One row per dimension; the three matching methods are stacked inside it ---- */
-  function buildMatchingCompact() {
-    var el = document.getElementById("psm-chart");
-    if (!el) return;
-    var M = J.matching, ax = M.axis, h = ['<div class="ciplot">'];
-    M.rows.forEach(function (r) {
-      var k = "is-multi"; // colors are set per method below
-      var tip = "<b>" + esc(r.label) + "</b>: over-qualified minus matched workers (SD)";
-      var aria = r.label + ", over-qualified minus matched comparison workers: ";
-      M.methods.forEach(function (m, i) {
-        var lo = r.est[i] - 1.96 * r.se[i], hi = r.est[i] + 1.96 * r.se[i];
-        tip += "<br>" + esc(m) + ": " + f(r.est[i], 3) + " " + ciText(lo, hi) + (r.sig[i] === "ns" ? "" : " (" + SIG_TEXT[r.sig[i]].replace(" (weak evidence)", "") + ")");
-        aria += m + " " + f(r.est[i], 3) + ", 95% interval " + ciText(lo, hi) + ", " + SIG_TEXT[r.sig[i]] + (i < 2 ? "; " : ".");
+    // direct labels at line ends, nudged apart
+    var ends = opt.series.map(function (se) { return { se: se, y: Y(se.y[se.y.length - 1]) }; });
+    var need = 8 + 15 * (ends[0].se.label.split("|").length + ends[1].se.label.split("|").length) / 2;
+    if (Math.abs(ends[0].y - ends[1].y) < need) {
+      var mid = (ends[0].y + ends[1].y) / 2, up = ends[0].y <= ends[1].y ? 0 : 1;
+      ends[up].y = mid - need / 2; ends[1 - up].y = mid + need / 2;
+    }
+    ends.forEach(function (e) {
+      var lx = X(opt.x1) + (opt.gapAt != null ? 22 : 12);
+      var lines = e.se.label.split("|");
+      lines.forEach(function (ln, i) {
+        s.push('<text class="lab ' + (e.se.hot ? "hot" : "cold") + '" x="' + lx + '" y="' + (e.y + 4 + (i - (lines.length - 1) / 2) * 15).toFixed(1) + '">' + esc(ln) + "</text>");
       });
-      h.push('<div class="ci-row ' + k + '" tabindex="0" role="img" aria-label="' + esc(aria) + '" data-tip="' + esc(tip) + '"><div class="lab">' + esc(r.label) + '</div><div class="ci-track ci-multi">');
-      ax.ticks.forEach(function (t) { if (t !== 0) h.push('<span class="ci-tick" style="left:' + pos(t, ax).toFixed(2) + '%"></span>'); });
-      h.push('<span class="ci-zero" style="left:' + pos(0, ax).toFixed(2) + '%"></span>');
-      M.methods.forEach(function (m, i) {
-        var lo = r.est[i] - 1.96 * r.se[i], hi = r.est[i] + 1.96 * r.se[i];
-        var c = cls(r.est[i], r.sig[i]);
-        var top = (22 + 28 * i) + "%";
-        h.push('<span class="' + c + '"><span class="ci-line" style="top:' + top + ";left:" + clamp(pos(lo, ax)).toFixed(2) + "%;width:" + (clamp(pos(hi, ax)) - clamp(pos(lo, ax))).toFixed(2) + '%"></span>' +
-          '<span class="ci-dot' + (r.sig[i] === "p05" || r.sig[i] === "p01" ? "" : " hollow") + '" style="top:' + top + ";left:" + pos(r.est[i], ax).toFixed(2) + '%"></span></span>');
-      });
-      var lo2 = Math.min.apply(null, r.est), hi2 = Math.max.apply(null, r.est);
-      h.push('</div><div class="ci-val">' + f(lo2, 2) + " to " + f(hi2, 2) + "<small>range, 3 methods</small></div></div>");
     });
-    h.push(axisRow({ min: ax.min, max: ax.max, ticks: [-0.2, 0, 0.2] }, "lower", "higher"));
-    h.push("</div>");
-    el.innerHTML = h.join("");
+    s.push("</svg>");
+    el.innerHTML = s.join("");
   }
 
-  /* ---- Finding 3: two interaction coefficients (separate models) ---- */
-  function buildModerator(id, key) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    var M = J.moderators, r = M[key], ax = M.axis;
-    var t = track(r.est, r.se, r.sig, false, ax);
-    var tip = "<b>Interaction coefficient</b><br>" + f(r.est, 3) + " SD (SE " + r.se.toFixed(3) + ")<br>95% CI " + ciText(t.lo, t.hi) + "<br>Outcome: job efficacy";
-    el.innerHTML = '<div class="ciplot"><div class="ci-row is-neg" tabindex="0" role="img" data-tip="' + esc(tip) + '" aria-label="' +
-      esc(r.label + ": " + f(r.est, 3) + " standard deviations, 95% interval " + ciText(t.lo, t.hi)) + '">' +
-      '<div class="lab">Interaction<small>on job efficacy</small></div>' + t.html + '<div class="ci-val">' + f(r.est, 3) + "<small>" + ciText(t.lo, t.hi) + "</small></div></div>" +
-      axisRow(ax) + "</div>";
-  }
+  var E = D.expectations;
+  lineChart(document.getElementById("line-expect"), {
+    x0: -0.25, x1: 1.25,
+    xlabels: [{ v: 0, t: "Got the expected job" }, { v: 1, t: "Did not" }],
+    series: [
+      { label: "Expected|a good job", x: [0, 1], y: [E.expect, E.expect + E.gap + E.interaction], color: "#cc4a26", hot: true, dots: true },
+      { label: "Did not expect|one (no clear|change)", x: [0, 1], y: [0, E.gap], color: "#8a8a8a", dots: true, dash: true }
+    ],
+    aria: "Line chart. Among people who expected a good job, sense of growth is lower when they did not get the expected job; among people who did not expect one, there is no clear change."
+  });
 
-  buildEducation();
-  setupToggle();
-  buildMatchingCompact();
-  buildModerator("mod-exp", "expectations");
-  buildModerator("mod-bel", "beliefs");
+  var B = D.beliefs;
+  lineChart(document.getElementById("line-belief"), {
+    x0: B.min, x1: B.max, gapAt: B.max,
+    xlabels: [{ v: B.min, t: "weaker", anchor: "start" }, { v: B.max, t: "stronger", anchor: "end" }],
+    xtitle: "Hard-work beliefs",
+    series: [
+      { label: "Over-|qualified", x: [B.min, B.max], y: [B.overq + (B.belief + B.interaction) * B.min, B.overq + (B.belief + B.interaction) * B.max], color: "#cc4a26", hot: true },
+      { label: "Other|workers", x: [B.min, B.max], y: [B.belief * B.min, B.belief * B.max], color: "#8a8a8a" }
+    ],
+    aria: "Line chart. Sense of growth rises with stronger hard-work beliefs for other workers, but much less for over-qualified workers, so the gap between them widens as beliefs get stronger."
+  });
 })();
