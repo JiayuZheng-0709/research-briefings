@@ -25,10 +25,6 @@
   });
   document.getElementById("edu-chart").innerHTML = h.join("");
 
-  document.getElementById("oq-list").innerHTML = D.overqualified.map(function (r) {
-    return '<li class="' + (r.hit ? "hit" : "") + '"><span>' + esc(r.label) + '</span><span class="r">' + esc(r.result) + "</span></li>";
-  }).join("");
-
   /* ---------- Finding 3: line charts from published coefficients ---------- */
   var NS = "http://www.w3.org/2000/svg";
   function lineChart(el, opt) {

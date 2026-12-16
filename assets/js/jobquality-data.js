@@ -15,13 +15,6 @@ window.JOBQ = {
       { label: "Stress and burnout", sub: "strain on health and family", est: 0.020, sig: "none" }
     ]}
   ],
-  // Over-qualified vs. matched peers (Sage Open Table 8; three matching methods agree)
-  overqualified: [
-    { label: "Occupational status", result: "No clear difference" },
-    { label: "Job empowerment", result: "No clear difference" },
-    { label: "Job satisfaction", result: "No clear difference" },
-    { label: "Sense of growth", result: "Lower", hit: true }
-  ],
   // Finding 3: coefficients on job efficacy (manuscript under review, N = 1,679)
   expectations: {          // Table 7, Model 6
     expect: 0.257,         // expected a socially recognized good job

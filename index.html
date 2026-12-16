@@ -28,6 +28,16 @@
     <p class="rq"><span class="lab">Question</span><span class="q">When people get help from AI, how do they rely on it, and what predicts whether they take its advice?</span></p>
   </section>
 
+  <section class="wrap section" aria-labelledby="did">
+    <div class="sec-head"><h2 id="did">What we did</h2></div>
+    <ol class="steps">
+      <li><span class="n">1</span><h3>Field experiment</h3><p>Fall 2023, <b>26</b> intro STEM ("gateway") courses in 5 subjects. Participants were randomly assigned to quizzes with no AI, one question to the AI, or unlimited ChatGPT-4. We study the unlimited group: <b>182</b> of its 216 participants used the AI.</p></li>
+      <li><span class="n">2</span><h3>Conversations and features</h3><p><b>315</b> multi-turn conversations, one per quiz problem. From each we measured four kinds of features: <b>temporal</b> (time spent, order of questions), <b>semantic</b> (similarity to the quiz and to the AI's replies), <b>linguistic</b> (readability) and <b>content</b> (question type, thinking level, overall text).</p></li>
+      <li><span class="n">3</span><h3>LLM as judge</h3><p>An AI judge (GPT-4o) applied our taxonomy: <b>4</b> yes/no questions sort each conversation into <b>1 of 12</b> reliance types. It matched human labels over 85% of the time.</p></li>
+      <li><span class="n">4</span><h3>Prediction</h3><p>Used the features from step 2 to predict whether a user took the AI's advice, and measured how much each feature contributed to that prediction.</p></li>
+    </ol>
+  </section>
+
   <section class="wrap section" aria-labelledby="found">
     <div class="sec-head"><h2 id="found">What we found</h2></div>
     <div class="print-grid">
@@ -77,23 +87,12 @@
     </div>
   </section>
 
-  <section class="wrap section" aria-labelledby="did">
-    <div class="sec-head"><h2 id="did">What we did</h2></div>
-    <ol class="steps">
-      <li><span class="n">1</span><h3>Field experiment</h3><p>Fall 2023, <b>26</b> intro STEM ("gateway") courses in 5 subjects. Participants were randomly assigned to quizzes with no AI, one question to the AI, or unlimited ChatGPT-4. We study the unlimited group: <b>182</b> of its 216 participants used the AI.</p></li>
-      <li><span class="n">2</span><h3>Conversations and features</h3><p><b>315</b> multi-turn conversations, one per quiz problem; teaching assistants graded each answer. From each we measured features: time spent, how closely the prompt restated the quiz question, reading level, question type, and content.</p></li>
-      <li><span class="n">3</span><h3>LLM as judge</h3><p>An AI judge (GPT-4o) applied our taxonomy: <b>4</b> yes/no questions sort each conversation into <b>1 of 12</b> reliance types. It matched human labels over 85% of the time.</p></li>
-      <li><span class="n">4</span><h3>Prediction</h3><p>Used the features from step 2 to predict whether a user took the AI's advice.</p></li>
-    </ol>
-  </section>
-
   <section class="wrap section" aria-labelledby="mean">
     <div class="sec-head"><h2 id="mean">What this means for Google</h2></div>
-    <div class="impl">
-      <article><h3>Measure outcomes, not acceptance</h3><p>Count AI-assisted work that ends up right. Here 163 of 315 conversations followed the AI, but only 65 followed good advice to a right answer.</p></article>
-      <article><h3>Help people apply good advice</h3><p>Most mistakes came after good advice. Build quick checks and worked examples into the places where people use AI output.</p></article>
-      <article><h3>Make the first try count</h3><p>People who failed on their first try often stopped using the AI. Onboarding should aim for an early success.</p></article>
-      <article><h3>Read signals in aggregate</h3><p>How people prompt predicts whether they take the advice. Use such signals in aggregate to find where teams need support, never to score individuals.</p></article>
+    <div class="impl impl3">
+      <article><p class="label">Measure</p><h3>Track effective AI use, not just adoption</h3><p>An acceptance-rate metric would credit 52% of these conversations. Only 21% combined correct guidance, acceptance and a correct result. Report adoption and effectiveness side by side, by task type or team, never by individual.</p></article>
+      <article><p class="label">Diagnose</p><h3>Find where AI-assisted work breaks down</h3><p>Of the 182 wrong answers, 36% broke down at application (followed correct advice, then slipped), 33% at evaluation (dismissed good advice or followed off-target or wrong advice) and 31% at guidance (the AI was off-target or wrong, and the person also failed alone). Support likely needs to target more than one point.</p></article>
+      <article><p class="label">Intervene</p><h3>Test targeted support, then measure outcomes</h3><p>Run small randomized pilots of onboarding and task-specific training, prompting help when a request lacks context, and verification aids for high-stakes outputs. Use interaction signals only in aggregate to show where support is needed, never to score or monitor individuals.</p></article>
     </div>
   </section>
 
