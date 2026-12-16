@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Page not found | Jiayu Zheng</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f6f6f3;color:#191919;display:grid;place-items:center;min-height:100vh}
+    main{max-width:460px;padding:24px;text-align:center}
+    h1{font-size:22px;margin:0 0 8px}
+    p{color:#555;margin:0 0 16px}
+    a{color:#1757ac;font-weight:600;margin:0 8px}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Page not found</h1>
+  <p>This site has two research briefings.</p>
+  <p><a id="b1" href="/research-briefings/">1 · Effective AI use</a><a id="b2" href="/research-briefings/job-quality/">2 · Meaningful work</a></p>
+</main>
+<script>
+  /* Works when the site is served from a sub-path (e.g., a GitHub Pages project URL). */
+  (function () {
+    var seg = location.pathname.split("/").filter(Boolean);
+    if (location.hostname.endsWith("github.io") && seg.length) {
+      var base = "/" + seg[0] + "/";
+      document.getElementById("b1").href = base;
+      document.getElementById("b2").href = base + "job-quality/";
+    }
+  })();
+</script>
+</body>
+</html>
